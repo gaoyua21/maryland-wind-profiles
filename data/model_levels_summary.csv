@@ -1,0 +1,12 @@
+quantity,"AMF1, land","Former US Wind buoy site, sea"
+mass levels,53.0,53.0
+interfaces,54.0,54.0
+mass levels below 100 m,10.0,10.0
+below 200 m,18.0,18.0
+below 300 m,24.0,24.0
+mass levels inside the onshore rotor,14.0,14.0
+"level below the onshore hub, m",116.92217037655891,118.70632346616972
+"level above the onshore hub, m",128.54485688904617,130.48420477350916
+mass levels inside the offshore rotor,20.0,19.0
+"level below the offshore hub, m",140.56280981096896,142.65724049917176
+"level above the offshore hub, m",152.97762190481453,155.22702340564473
