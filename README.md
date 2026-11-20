@@ -10,7 +10,7 @@ Each dot shows the mean wind speed at one height. Farther right means faster win
 
 ![Mean measured and modeled wind speeds at AMF1 and modeled wind speeds offshore, by height, in January and June](figures/compare_wind_profiles/fig_site_comparison.png)
 
-At 116.91 m, the height closest to the onshore hub, the model gave faster winds offshore in both events. The gap was 2.53 m/s in January and 0.69 m/s in June. At that same height in Baltimore, the model exceeded the measured mean by 0.24 m/s in January and 1.34 m/s in June. There were no offshore measurements in this comparison.
+At 116.91 m, the height closest to the onshore hub, the modeled offshore wind was faster than the modeled wind in Baltimore in both events. The blue line sits 2.53 m/s to the right of the green line in January and 0.69 m/s in June. In Baltimore, the model was faster than the lidar at that height. The green line sits 0.24 m/s to the right of the black line in January and 1.34 m/s in June. There were no offshore measurements in this comparison.
 
 Electricity prices were high during some of those hours. The table labels an hour a *stress hour* when the real-time price in the DPL power zone fell in the highest tenth of prices over the local days of the event, including ties at the cutoff. At 116.91 m in the five January stress hours, WRF put the offshore wind 0.52 m/s below the Baltimore wind. In Baltimore, WRF was 1.76 m/s above the lidar mean. That places the offshore estimate 1.24 m/s above the same land measurement. In the ten paired June stress hours, WRF put the offshore wind 1.00 m/s above its Baltimore estimate. [Results at all 16 heights](data/table_site_comparison.csv)
 
