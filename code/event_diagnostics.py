@@ -3,10 +3,10 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-root = Path(__file__).resolve().parent
+root = Path(__file__).resolve().parents[1]
 data = root / "data"
-out = root / "results"
-out.mkdir(exist_ok=True)
+out = root / "results" / "tables"
+out.mkdir(parents=True, exist_ok=True)
 
 # Reuse the ten midpoint heights and disk fractions exported by the PCWG calculation.
 bands = pd.read_csv(out / "rotor_bands.csv")

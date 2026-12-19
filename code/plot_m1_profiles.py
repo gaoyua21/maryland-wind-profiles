@@ -7,10 +7,13 @@ from pathlib import Path
 import pandas as pd
 import matplotlib.pyplot as plt
 
-here = Path(__file__).resolve().parent
-selected = pd.read_csv(here / 'results/m1_selected_hours.csv', parse_dates=['hour_utc'])
+root = Path(__file__).resolve().parents[1]
+tables = root / "results" / "tables"
+figures = root / "results" / "figures"
+figures.mkdir(parents=True, exist_ok=True)
+selected = pd.read_csv(tables / 'm1_selected_hours.csv', parse_dates=['hour_utc'])
 from lidar_hourly import profile_pairs
-pairs = profile_pairs(here / 'data').rename(columns={"hour_utc":"time"})
+pairs = profile_pairs(root / 'data').rename(columns={"hour_utc":"time"})
 m1 = pairs.loc[(pairs.station == 'M1') & pairs.paired]
 profile = []
 for group in ['positive', 'negative']:
@@ -20,7 +23,7 @@ for group in ['positive', 'negative']:
                                   hours=('time','nunique')).reset_index()
     p['group'] = group
     profile.append(p)
-pd.concat(profile).to_csv(here / 'results/m1_mean_profiles.csv', index=False,
+pd.concat(profile).to_csv(tables / 'm1_mean_profiles.csv', index=False,
                           float_format='%.6f')
 plt.rcParams.update({'font.size':9, 'font.family':'DejaVu Sans', 'axes.linewidth':.7,
      'axes.edgecolor':'#494949','axes.spines.top':False,'axes.spines.right':False,
@@ -50,6 +53,6 @@ for handles, y in [([wrf, lidar, observed], .989), ([hub, tip], .932)]:
                borderaxespad=0, borderpad=0, frameon=False, ncol=len(handles),
                handlelength=2.5, columnspacing=2.2, fontsize=8.9)
 for ext in ['pdf','png']:
-    fig.savefig(here.parent/'figures'/f'm1_profile_groups.{ext}', dpi=400,
+    fig.savefig(figures / f'm1_profile_groups.{ext}', dpi=400,
                 bbox_inches='tight', pad_inches=.045)
 plt.close(fig)

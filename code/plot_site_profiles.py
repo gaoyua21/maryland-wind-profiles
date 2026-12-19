@@ -1,4 +1,4 @@
-"""Figure 1. Three-site version of the mean wind profiles in extract_site_winds, cells 4 and 5 of the code."""
+"""Figure 1. Mean wind profiles from the three sites."""
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -6,19 +6,23 @@ import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 import wind_tools as wt
 
-here = Path(__file__).resolve().parent
-geometry = pd.read_csv(here/"data"/"turbine_types.csv")
+root = Path(__file__).resolve().parents[1]
+tables = root / "results" / "tables"
+figures = root / "results" / "figures"
+figures.mkdir(parents=True, exist_ok=True)
+tables.mkdir(parents=True, exist_ok=True)
+geometry = pd.read_csv(root/"data"/"turbine_types.csv")
 style = {"AMF1":("Baltimore M1","tab:green","o","-"),
          "S3":("Kent Island S3","firebrick","s","--"),
          "Offshore":("Offshore point","dodgerblue","^","-.")}
 cases = ["20250124","20250626"]
 means = []
 for ev in cases:
-    d = pd.read_csv(here/"data"/f"site_profiles_{ev}.csv",parse_dates=["time"])
+    d = pd.read_csv(root/"data"/f"site_profiles_{ev}.csv",parse_dates=["time"])
     wspd = d.pivot(index=["time","height_m"],columns="site",values="wind_speed_ms")
     common = wspd.dropna().groupby(level="height_m").mean()
     means.append(common)
-pd.concat(means, keys=cases, names=["event","height_m"]).to_csv(here/"results"/"site_profiles_summary.csv")
+pd.concat(means, keys=cases, names=["event","height_m"]).to_csv(tables/"site_profiles_summary.csv")
 with plt.rc_context({"font.size":11,"axes.titlesize":12,"pdf.fonttype":42,
                      "axes.spines.top":False,"axes.spines.right":False,
                      "axes.edgecolor":"#6b7277","axes.linewidth":.8}):
@@ -48,5 +52,5 @@ with plt.rc_context({"font.size":11,"axes.titlesize":12,"pdf.fonttype":42,
     fig.legend(handles=handles,loc="lower center",ncol=len(handles),frameon=False,
                fontsize=10.5,handlelength=2.8,columnspacing=1.8,bbox_to_anchor=(.535,.003))
     for ext in ["png","pdf"]:
-        fig.savefig(here.parent/"figures"/f"Maryland_three_site_profiles.{ext}",dpi=360)
+        fig.savefig(figures/f"Maryland_three_site_profiles.{ext}",dpi=360)
     plt.close(fig)

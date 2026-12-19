@@ -1,6 +1,6 @@
 """Check WRF at two lidar sites and classify Baltimore hours by ten-minute gaps.
 
-Run the main notebook from analysis/. Times in CSV inputs are UTC.
+Run the main notebook from code/. Times in CSV inputs are UTC.
 Clock windows are used only for June. All speeds and speed errors use m/s.
 """
 from argparse import ArgumentParser
@@ -9,7 +9,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-HERE = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 INDEX = ["station", "hour_utc"]
 LEVELS = [91, 117, 195]
 
@@ -127,8 +127,8 @@ def selected_hours(data, pairs, hourly):
 
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("--data", type=Path, default=HERE / "data")
-    parser.add_argument("--out", type=Path, default=HERE / "results")
+    parser.add_argument("--data", type=Path, default=ROOT / "data")
+    parser.add_argument("--out", type=Path, default=ROOT / "results" / "tables")
     args = parser.parse_args()
     args.out.mkdir(exist_ok=True, parents=True)
     hours, scans, profiles = hourly_pairs(args.data)

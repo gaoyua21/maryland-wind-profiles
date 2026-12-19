@@ -9,8 +9,11 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 from matplotlib.patches import Patch
 
-here = Path(__file__).resolve().parent
-with (here / "results" / "june_hour_counts.csv").open(encoding="utf-8", newline="") as f:
+root = Path(__file__).resolve().parents[1]
+tables = root / "results" / "tables"
+figures = root / "results" / "figures"
+figures.mkdir(parents=True, exist_ok=True)
+with (tables / "june_hour_counts.csv").open(encoding="utf-8", newline="") as f:
     data = list(csv.DictReader(f))
 hours = [int(row["hour_EDT"]) for row in data]
 sites = [
@@ -40,7 +43,7 @@ for ax, (site, title, color) in zip(axes, sites):
     ax.set_yticks([0, 10, 20, 30])
     ax.set_xlim(-.55, 23.55)
     ax.tick_params(direction="out", length=2.5, width=.65)
-# Show how the two signs add up to 30 profiles at 1 AM EDT.
+# Show how the two signs add up to 30 profiles at 01 AM EDT.
 a = int(data[1]["AMF1_rotor_faster"])
 b = int(data[1]["AMF1_hub_faster"])
 axes[0].annotate(f"01 AM EDT    {a} + {b} = {a+b} profiles", xy=(1.48, 27), xytext=(5.0,26.8),
@@ -60,6 +63,6 @@ legend = [
 fig.legend(handles=legend, loc="upper center", ncol=2, bbox_to_anchor=(.514, .997),
            fontsize=8.7, frameon=False, handlelength=1.7, columnspacing=1.7)
 for extension in ["pdf", "png"]:
-    fig.savefig(here.parent / "figures" / f"june_hour.{extension}", dpi=400, facecolor="white",
+    fig.savefig(figures / f"june_hour.{extension}", dpi=400, facecolor="white",
                 bbox_inches="tight", pad_inches=.045)
 plt.close(fig)

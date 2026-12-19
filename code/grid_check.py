@@ -3,7 +3,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-folder = Path(__file__).resolve().parent
+folder = Path(__file__).resolve().parents[1] / "data" / "grid"
 levels = pd.read_csv(folder / 'model_levels.csv')
 times = pd.read_csv(folder / 'model_levels_sites.csv').set_index('site')['time_inside']
 for site, group in levels.loc[levels.kind == 'mass'].groupby('site'):

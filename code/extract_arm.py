@@ -4,10 +4,11 @@ import pandas as pd
 import numpy as np
 from netCDF4 import Dataset
 
-# Optional. From analysis/ run python extract_arm.py /path/to/your_ARM_download.zip
+# Optional. From code/ run python extract_arm.py /path/to/your_ARM_download.zip
 # Input filenames follow the CRG DLPROFWIND4NEWS level-c1 naming convention.
 import sys
-dest = Path(__file__).resolve().parent / "data"
+dest = Path(__file__).resolve().parents[1] / "data" / "rebuilt"
+dest.mkdir(parents=True, exist_ok=True)
 rows = []
 dates = ['20250122', '20250123'] + [f'202506{d}' for d in range(22, 27)]
 with ZipFile(sys.argv[1]) as archive:
