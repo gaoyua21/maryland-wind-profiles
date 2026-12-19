@@ -29,7 +29,7 @@ The lowest observed wind is near 91 m. The lidar comparison can test the modeled
 | Figure 5 and Table 3 | 9 | [Hourly pairs](../results/tables/hourly_pairs.csv), [errors](../results/tables/event_and_clock.csv), [scan uncertainty](../results/tables/scan_uncertainty_117.csv), [stars](../results/tables/figure5_stars.csv), [quadrants](../results/tables/figure5_quadrants.csv) |
 | Figure 6 | 10–11 | [Selected hours](../results/tables/m1_selected_hours.csv), [mean profiles](../results/tables/m1_mean_profiles.csv), [peak comparison](../results/tables/m1_peak_comparison.csv), [changes with height](../results/tables/figure6_changes.csv), [contrasts](../results/tables/m1_group_contrasts.csv) |
 
-The [PCWG source note](../code/vendor/SOURCE.md) explains the area calculation. Section 12 reads the archived speed table only after computing the results. The reference and the newly calculated ten-minute table share a filename but occupy separate directories.
+The [PCWG source note](../code/vendor/SOURCE.md) explains the area calculation.
 
 ## Optional steps using original files
 
