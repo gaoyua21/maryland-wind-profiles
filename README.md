@@ -20,7 +20,7 @@ cd code
 jupyter lab three_sites.ipynb
 ```
 
-Choose **Kernel → Restart Kernel and Run All Cells**. The notebook reads [data/](data/) and writes to [results/figures/](results/figures/) and [results/tables/](results/tables/). It checks the three sites and 24 heights before calculating REWS. The last section compares all 3,024 recalculated profiles with the archived wind speeds. See the [maximum absolute differences](results/tables/maximum_absolute_difference.csv).
+Choose **Kernel → Restart Kernel and Run All Cells**. The notebook reads [data/](data/) and writes to [results/figures/](results/figures/) and [results/tables/](results/tables/). It checks the three sites and 24 heights before calculating REWS.
 
 I used the same 24 hours of spinup for each event. All event dates are in UTC. Figure 3 groups June profiles by eastern daylight time (UTC−4). The archived figures come from the Casper run. Fonts and spacing may vary when other systems render the figures.
 
