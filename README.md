@@ -12,7 +12,7 @@ I compared hub-height wind speed with rotor-equivalent wind speed (REWS) at Balt
 
 ## Reproduce the analysis
 
-The repository includes the wind profiles and lidar data used in the paper. To regenerate the six figures and 31 CSV files, download the whole repository, open a terminal in its root folder and run the following commands in a Python environment.
+The repository includes the wind profiles and lidar data used in the paper. To regenerate the six figures and 30 CSV files, download the whole repository, open a terminal in its root folder and run the following commands in a Python environment.
 
 ```sh
 python -m pip install -r requirements.txt
